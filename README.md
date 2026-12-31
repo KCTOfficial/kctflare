@@ -1,5 +1,7 @@
 # KCT Flare Backend
 
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/KCTOfficial/kctflare)
+
 API dasar untuk aplikasi mobile publik, lengkap dengan panel admin. Semuanya berjalan sebagai satu Worker di akun Cloudflare Anda.
 
 - **Akun pengguna:** daftar dengan email dan password, verifikasi lewat kode, reset password, dan login Google.
@@ -15,7 +17,10 @@ API dasar untuk aplikasi mobile publik, lengkap dengan panel admin. Semuanya ber
 
 ### Lewat tombol Deploy to Cloudflare
 
-Belum tersedia. Tombol dipasang di sini setelah alamat repositori publik ditetapkan.
+1. Klik tombol di bagian atas halaman ini. Cloudflare menyalin repositori ini ke akun GitHub atau GitLab Anda.
+2. Isi `APP_SECRET` dengan nilai acak, misalnya hasil `openssl rand -base64 48`, lalu simpan salinannya di password manager. API menolak bekerja selama nilainya masih nilai contoh.
+3. Biarkan perintah build dan deploy sesuai isian awal. Perintah deploy harus `npm run deploy`, karena perintah itu juga menjalankan migrasi database.
+4. Setelah selesai, buka `https://<alamat-worker>/api/v1/health`. Jawabannya harus `{"status":"ok"}`. Lanjutkan segera ke [Login pertama](#login-pertama).
 
 ### Lewat terminal
 
